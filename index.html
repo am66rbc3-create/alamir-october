@@ -151,8 +151,8 @@ footer a{color:var(--accent);font-weight:600}
 .deals-head h2{font-size:15px;margin:0;font-weight:800;color:var(--bg)}
 .deals-head span{font-size:11.5px;opacity:.62;color:var(--bg)}
 .deals-head a{margin-inline-start:auto;font-size:11.5px;font-weight:700;color:var(--accent);opacity:1}
-.dscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 16px;
-  max-width:1080px;margin:0 auto;scrollbar-width:none}
+.dwrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.dscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 16px;scrollbar-width:none}
 .dscroll::-webkit-scrollbar{display:none}
 .dcard{flex:none;width:252px;scroll-snap-align:start;display:flex;gap:10px;align-items:center;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:9px;
@@ -194,7 +194,7 @@ footer a{color:var(--accent);font-weight:600}
 
 </style>
 </head>
-<body><section class="deals" id="offers"><div class="deals-head"><h2>عروض متحققة</h2><span>92 عرض من 40 مطعم</span><span class="ddate">· محدّثة 1 يناير 2027</span><a href="#verify">المصادر</a></div><div class="dscroll" id="dscroll"></div></section>
+<body><section class="deals" id="offers"><div class="deals-head"><h2>عروض متحققة</h2><span>92 عرض من 40 مطعم</span><span class="ddate">· محدّثة 1 يناير 2027</span><a href="#verify">المصادر</a></div><div class="dwrap"><div class="dscroll" id="dscroll"></div></div></section>
 
 <div class="wrap">
   <header class="top">
@@ -332,7 +332,7 @@ function render(){
     const hours = r.h ? `<span>${clock} ${r.h}</span>` : '';
     const vis = r.im
       ? `<img src="${r.im}" alt="${esc(r.n)}" loading="lazy" decoding="async" width="480" height="300">`
-      : `<div class="ph" style="--c1:${phc(r.t,0)};--c2:${phc(r.t,1)};position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2))"><b style="position:static;inset:auto;bottom:auto;font-size:44px;font-weight:800;color:#fff;opacity:.96;line-height:1">${esc((r.n||'').slice(0,1))}</b><span style="position:absolute;inset-inline-start:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;opacity:.9">${esc(r.t)}</span></div>`;
+      : `<div class="ph" style="--c1:${phc(r.t,0)};--c2:${phc(r.t,1)};position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2))"><b style="position:static;inset:auto;bottom:auto;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);font-size:26px;font-weight:800;color:#fff;line-height:1">${esc((r.n||'').trim().slice(0,2))}</b><span style="position:absolute;inset-inline-start:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;opacity:.9">${esc(r.t)}</span></div>`;
     return `<article class="card">
       <a class="thumb" href="${r.u}" target="_blank" rel="noopener" aria-label="${esc(r.n)}">
         ${vis}
@@ -362,7 +362,7 @@ function phc(t,n){const p=PH_C[t]||PH_C['مطعم'];return p[n]}
   const box=el('#dscroll'); if(!box) return;
   box.innerHTML = (DATA.deals||[]).map(d=>{
     const ph = d.img ? `<img src="img/${d.img}" alt="" loading="lazy" decoding="async" width="58" height="58">`
-                     : `<div class="ph" style="--c1:${phc(d.t||'',0)};--c2:${phc(d.t||'',1)};position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2))"><b style="position:static;inset:auto;bottom:auto;font-size:22px;font-weight:800;color:#fff;opacity:.95;line-height:1">${esc((d.n||'').slice(0,1))}</b></div>`;
+                     : `<div class="ph" style="--c1:${phc(d.t||'',0)};--c2:${phc(d.t||'',1)};position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2))"><b style="position:static;inset:auto;bottom:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.20);font-size:14px;font-weight:800;color:#fff;line-height:1">${esc((d.n||'').trim().slice(0,2))}</b></div>`;
     return `<a class="dcard" href="${d.url}" target="_blank" rel="noopener">
       <div class="dthumb">${ph}</div>
       <div class="dinfo">
