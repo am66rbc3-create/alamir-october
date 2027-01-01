@@ -140,6 +140,9 @@ footer a{color:var(--accent);font-weight:600}
 .meta svg{width:12px;height:12px}
 .actions{margin-top:auto;padding-top:10px;gap:6px}
 .btn{padding:8px;font-size:12.5px;border-radius:10px}
+.mflag{font-size:10px;font-weight:800;color:var(--accent);background:rgba(224,69,43,.10);
+  border-radius:999px;padding:1px 7px;white-space:nowrap}
+html[data-theme="dark"] .mflag{background:rgba(255,100,70,.16)}
 .typepill{position:absolute;inset-inline-start:8px;top:8px;z-index:2;font-size:10.5px;font-weight:700;
   background:rgba(20,17,15,.62);color:#fff;padding:2px 8px;border-radius:999px;backdrop-filter:blur(6px)}
 
@@ -192,6 +195,70 @@ footer a{color:var(--accent);font-weight:600}
   .btn{font-size:11.5px;padding:7px}
 }
 
+
+/* ---------- menu drawer ---------- */
+.card[data-u]{scroll-margin-top:16px}
+.nametoggle{display:block;width:100%;text-align:start;background:none;border:0;padding:0;font:inherit;
+  color:inherit;font-size:14.5px;line-height:1.35;font-weight:750;cursor:pointer;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nametoggle:hover{color:var(--accent)}
+.nametoggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.btn.mbtn{gap:5px}
+.btn.mbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s ease}
+.card.mopen .btn.mbtn{border-color:var(--accent);color:var(--accent)}
+.card.mopen .btn.mbtn svg{transform:rotate(180deg)}
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.4,0,.2,1)}
+.card.mopen .drawer{grid-template-rows:1fr}
+.dinner{overflow:hidden;min-height:0}
+.mnwrap{border-top:1px solid var(--line);padding:12px 13px 14px;background:linear-gradient(180deg,rgba(224,69,43,.035),transparent 60px)}
+.mnhead{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mnhead b{font-size:12px;font-weight:800;color:var(--accent)}
+.mnhead .mnsrc{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.mnlink{margin-inline-start:auto;font-size:11px;font-weight:700;color:var(--accent);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.mnlink:hover{border-color:var(--accent)}
+.mnbrand{margin:0 0 10px;font-size:11px;color:var(--muted);background:var(--offbg);border-radius:10px;padding:7px 9px;line-height:1.5}
+.mnsec{margin-bottom:14px}
+.mnsec:last-child{margin-bottom:0}
+.mnsec h4{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.mnsec h4:before{content:"";width:3px;height:14px;border-radius:2px;background:var(--accent);flex:none}
+.mnsec h4 span{font-size:10px;font-weight:700;color:var(--muted);background:var(--offbg);border-radius:999px;padding:1px 7px}
+.mnsec ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.mnsec li{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.mnsec li:last-child{border-bottom:0}
+.mnsec .in{flex:1;min-width:0;line-height:1.45}
+.mnsec .in i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:1px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mnsec .ip{flex:none;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mnsec .ip.v{display:grid;gap:2px;justify-items:end}
+.mnsec .ip.v span{font-weight:600;color:var(--muted);font-size:11px;white-space:nowrap}
+.mnsec .ip.v b{font-weight:800;color:var(--ink)}
+.mnempty{border-top:1px solid var(--line);padding:14px 13px;text-align:center}
+.mnempty b{display:block;font-size:13px;margin-bottom:4px}
+.mnempty p{margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.mnempty a{font-size:11.5px;font-weight:700;color:var(--accent)}
+.mnload{border-top:1px solid var(--line);padding:16px 13px;text-align:center;font-size:11.5px;color:var(--muted)}
+.mnload:after{content:"";display:inline-block;width:12px;height:12px;margin-inline-start:7px;vertical-align:-2px;
+  border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:mnspin .7s linear infinite}
+@keyframes mnspin{to{transform:rotate(360deg)}}
+.card.mopen{grid-column:1/-1;border-color:rgba(224,69,43,.32)}
+.card.mopen .thumb{aspect-ratio:16/6}
+.card.mopen .nametoggle{-webkit-line-clamp:3}
+@media(min-width:640px){
+  .card.mopen .thumb{aspect-ratio:16/6}
+  .mnsec ul{grid-template-columns:1fr}
+}
+@media(min-width:980px){
+  .mnsecs{columns:2;column-gap:24px}
+  .mnsec{break-inside:avoid}
+  .card.mopen .thumb{aspect-ratio:16/5}
+  .mnwrap{padding:14px 16px 16px}
+  .mnsec li{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .drawer{transition:none}
+  .btn.mbtn svg{transition:none}
+}
 </style>
 </head>
 <body><section class="deals" id="offers"><div class="deals-head"><h2>عروض متحققة</h2><span>92 عرض من 40 مطعم</span><span class="ddate">· محدّثة 1 يناير 2027</span><a href="#verify">المصادر</a></div><div class="dwrap"><div class="dscroll" id="dscroll"></div></div></section>
@@ -230,7 +297,8 @@ footer a{color:var(--accent);font-weight:600}
   <main class="grid" id="grid"></main>
 
   <footer>
-    البيانات متجمّعة من صفحات المطاعم على أدلة المنيو والخرايط، وكل مطعم ليه لينك لمصدره، وصور المطاعم متحمّلة من صفحاتهم.
+    البيانات متجمّعة من صفحات المطاعم على أدلة المنيو والخرايط، وكل مطعم ليه لينك لمصدره، وصور المطاعم متحمّلة من صفحاتهم.<br>
+    كل كارت فيه درج منيو: دوس على اسم المطعم أو زرار «المنيو» يفتح أقسام المنيو وأسعار كل صنف، مكتوب تحتيه اسم المصدر وتاريخ آخر تحديث للمنيو. المطعم اللي منيوه مش متاح مكتوب عليه «المنيو مش متاح» مع لينك صفحة المصدر، من غير أي سعر مخترع. المنيو بيتحمّل أول مرة تفتح درج، عشان الصفحة تفضل سريعة.
     العروض محدّثة بتاريخ 1 يناير 2027 (92 عرض من 40 مطعم) ومصدر كل عرض مكتوب في جدول التحقق تحت.
     <br>
   </footer>
@@ -281,6 +349,7 @@ function isOpen(r){
 }
 
 // ---- build index ----
+const MENU_HAVE=new Set(["https://aklmsr.com/restaurants/6-october/2-hs1hzotl7k","https://aklmsr.com/restaurants/6-october/3am-gambary-seafood-qbkwwwrne4","https://aklmsr.com/restaurants/6-october/abu-khaled-mhnkq47ku8","https://aklmsr.com/restaurants/6-october/al-bait-al-dimashqi-q87dgvazei","https://aklmsr.com/restaurants/6-october/amazing-sushi-egypt-fxchaisfrs","https://aklmsr.com/restaurants/6-october/andiamo-a-italian-restaurant-zfcor0njfm","https://aklmsr.com/restaurants/6-october/aplus-entertainment-cafe-qjnpsbagsy","https://aklmsr.com/restaurants/6-october/arabian-cafe-ifltyhes3u","https://aklmsr.com/restaurants/6-october/balcona-99-restaurant-6-october-efddkpjusa","https://aklmsr.com/restaurants/6-october/belbshamel-ryy8rynsza","https://aklmsr.com/restaurants/6-october/bluebell-mnv2tdjof8","https://aklmsr.com/restaurants/6-october/bon-appetit-6-of-october-4voa7jwfdc","https://aklmsr.com/restaurants/6-october/buffalo-burger-tiqmbanyq8","https://aklmsr.com/restaurants/6-october/burger-king-mall-of-egypt-al8q6zgbaw","https://aklmsr.com/restaurants/6-october/carpaccio-restaurant-amkm5bv60m","https://aklmsr.com/restaurants/6-october/cavallino-cafe-acgakvxf4e","https://aklmsr.com/restaurants/6-october/cavallino-yhkyw0hhnc","https://aklmsr.com/restaurants/6-october/charl-restaurant-xdzvcfeyx0","https://aklmsr.com/restaurants/6-october/chopstix-noodles-idmu8u0xrc","https://aklmsr.com/restaurants/6-october/cilantro-october-plaza-9dqe56dzgu","https://aklmsr.com/restaurants/6-october/cook-door-rhwssk0kzk","https://aklmsr.com/restaurants/6-october/crave-0tijfvwhl4","https://aklmsr.com/restaurants/6-october/crimson-bargrill-arkan-plaza-nbljzgd388","https://aklmsr.com/restaurants/6-october/crinkle-nowfg5tgy8","https://aklmsr.com/restaurants/6-october/decastro-cafe-restaurant-lth06ghhom","https://aklmsr.com/restaurants/6-october/dominos-pizza-ejifbnqxpu","https://aklmsr.com/restaurants/6-october/doner-konner-kyghr0ytt0","https://aklmsr.com/restaurants/6-october/dream-bangkok-kitchen-fjcdqbqmwu","https://aklmsr.com/restaurants/6-october/drink-saqfbrtfke","https://aklmsr.com/restaurants/6-october/el-chef-seafood-restaurant-hxshw3t1d4","https://aklmsr.com/restaurants/6-october/elsheikh-resturant-ghvfmoija4","https://aklmsr.com/restaurants/6-october/event-resturant-and-cafe-fsv4qzjr7i","https://aklmsr.com/restaurants/6-october/galleria40-bu4cizwp50","https://aklmsr.com/restaurants/6-october/hardees-prima-vista-october-8jgme5zmbc","https://aklmsr.com/restaurants/6-october/holland-fries-egypt-mehwar-6th-of-october-branch-kmkvzcx9rs","https://aklmsr.com/restaurants/6-october/hunter-fried-chicken-and-burger-sodui9sfom","https://aklmsr.com/restaurants/6-october/italiano-plaza-lu4szwxfmi","https://aklmsr.com/restaurants/6-october/izakaya-nnr3x8w2hk","https://aklmsr.com/restaurants/6-october/kfc-gamgom-ra4bdjzsv0","https://aklmsr.com/restaurants/6-october/koshary-ashraf-rhabkbxuaw","https://aklmsr.com/restaurants/6-october/koshary-el-tahrir-izczjbbwuc","https://aklmsr.com/restaurants/6-october/krispy-kreme-swell-lake-mall-october-ryso0f8ih8","https://aklmsr.com/restaurants/6-october/kyoto-sushi-4hw0ssoluy","https://aklmsr.com/restaurants/6-october/maharaja-october-1gmnswdozi","https://aklmsr.com/restaurants/6-october/mcdonalds-6th-october-hosary-branch-njvdomy0b4","https://aklmsr.com/restaurants/6-october/mcdonalds-chillout-dolphin-branch-ms6y0fjucw","https://aklmsr.com/restaurants/6-october/mcdonalds-glory-mall-hj7zvlq5zk","https://aklmsr.com/restaurants/6-october/mcdonalds-palm-strip-6th-october-a9kviagztq","https://aklmsr.com/restaurants/6-october/miss-li-lees-0rtssz8uj8","https://aklmsr.com/restaurants/6-october/mrwaffle-5bxouvud9u","https://aklmsr.com/restaurants/6-october/nola-el-hosary-qqxq8owc0w","https://aklmsr.com/restaurants/6-october/noodles-egypt-0awgkgjj1u","https://aklmsr.com/restaurants/6-october/noor-lounge-ss6itqxxmw","https://aklmsr.com/restaurants/6-october/norma-ytjstiy0su","https://aklmsr.com/restaurants/6-october/oaks-itncvkkyes","https://aklmsr.com/restaurants/6-october/offside-hub-cmgaudtdam","https://aklmsr.com/restaurants/6-october/olive-oil-restaurant-hyghipm3nw","https://aklmsr.com/restaurants/6-october/opal-cafe-restaurant-rrjapcfzue","https://aklmsr.com/restaurants/6-october/paul-bakery-restaurant-u1jgmllgmc","https://aklmsr.com/restaurants/6-october/pizza-company-eg-6-october-qaoq2xhwl4","https://aklmsr.com/restaurants/6-october/pizza-hut-october-hosary-jpr77mrerm","https://aklmsr.com/restaurants/6-october/pizza88-go25uskc7w","https://aklmsr.com/restaurants/6-october/place-1fztbythm4","https://aklmsr.com/restaurants/6-october/place-4qzjfaterg","https://aklmsr.com/restaurants/6-october/place-6c1asjbqbw","https://aklmsr.com/restaurants/6-october/place-6fk2kogn3m","https://aklmsr.com/restaurants/6-october/place-6odyb7g0sc","https://aklmsr.com/restaurants/6-october/place-6x2j9x0vpw","https://aklmsr.com/restaurants/6-october/place-7ddyflak5e","https://aklmsr.com/restaurants/6-october/place-7qy1v4gddo","https://aklmsr.com/restaurants/6-october/place-amlag0alya","https://aklmsr.com/restaurants/6-october/place-ap4etkctyy","https://aklmsr.com/restaurants/6-october/place-axzof2qaqs","https://aklmsr.com/restaurants/6-october/place-b3njsmfkqa","https://aklmsr.com/restaurants/6-october/place-c4tpyp73fq","https://aklmsr.com/restaurants/6-october/place-dbuub4evvi","https://aklmsr.com/restaurants/6-october/place-dub9bhzkuo","https://aklmsr.com/restaurants/6-october/place-ef3r5tkdmw","https://aklmsr.com/restaurants/6-october/place-ej2jgpoaok","https://aklmsr.com/restaurants/6-october/place-euulf3pn3o","https://aklmsr.com/restaurants/6-october/place-ewro3lmq94","https://aklmsr.com/restaurants/6-october/place-fj50zkdbym","https://aklmsr.com/restaurants/6-october/place-fjkb8moeg8","https://aklmsr.com/restaurants/6-october/place-gbiy0hlwlk","https://aklmsr.com/restaurants/6-october/place-gcdv8mjwhm","https://aklmsr.com/restaurants/6-october/place-gk8zxvlddg","https://aklmsr.com/restaurants/6-october/place-ho8200bq1m","https://aklmsr.com/restaurants/6-october/place-ibatpsww2c","https://aklmsr.com/restaurants/6-october/place-iygq902nbc","https://aklmsr.com/restaurants/6-october/place-jdvpwgt7tm","https://aklmsr.com/restaurants/6-october/place-jjnhekjdnu","https://aklmsr.com/restaurants/6-october/place-jlsin9zli8","https://aklmsr.com/restaurants/6-october/place-jm2pjvlh3k","https://aklmsr.com/restaurants/6-october/place-kbenv0e7d4","https://aklmsr.com/restaurants/6-october/place-kcq5cj6n9w","https://aklmsr.com/restaurants/6-october/place-kouhe8pzv0","https://aklmsr.com/restaurants/6-october/place-mlczwin3uu","https://aklmsr.com/restaurants/6-october/place-nr4idb7ygi","https://aklmsr.com/restaurants/6-october/place-nvzdpbfqp0","https://aklmsr.com/restaurants/6-october/place-ohnamf8uo0","https://aklmsr.com/restaurants/6-october/place-oirqcbv5b0","https://aklmsr.com/restaurants/6-october/place-olwmbgra4m","https://aklmsr.com/restaurants/6-october/place-ox2fnsl5ks","https://aklmsr.com/restaurants/6-october/place-qbdzp3ir2i","https://aklmsr.com/restaurants/6-october/place-qvxb9surqg","https://aklmsr.com/restaurants/6-october/place-rd4m2bcsia","https://aklmsr.com/restaurants/6-october/place-rizlnxe9i8","https://aklmsr.com/restaurants/6-october/place-t6tgna3arw","https://aklmsr.com/restaurants/6-october/place-tmugasfjjk","https://aklmsr.com/restaurants/6-october/place-tzrmrheltm","https://aklmsr.com/restaurants/6-october/place-u9ljfhpj0o","https://aklmsr.com/restaurants/6-october/place-v8qt5m5ybq","https://aklmsr.com/restaurants/6-october/place-vcnybafj7g","https://aklmsr.com/restaurants/6-october/place-wj3nneqokk","https://aklmsr.com/restaurants/6-october/place-wo7w8pf9lo","https://aklmsr.com/restaurants/6-october/place-wxirjmmldo","https://aklmsr.com/restaurants/6-october/place-wz2wv7x5xy","https://aklmsr.com/restaurants/6-october/place-xgitd1tbv4","https://aklmsr.com/restaurants/6-october/place-xiuutbkda0","https://aklmsr.com/restaurants/6-october/place-xrs9b3j1oi","https://aklmsr.com/restaurants/6-october/place-y0ixz73q40","https://aklmsr.com/restaurants/6-october/place-zeveol5wci","https://aklmsr.com/restaurants/6-october/place-zkfgj7ebfg","https://aklmsr.com/restaurants/6-october/place-zxynlzvof8","https://aklmsr.com/restaurants/6-october/pop-one-hkykh8zofm","https://aklmsr.com/restaurants/6-october/primos-pizza-rdyuxtpmzc","https://aklmsr.com/restaurants/6-october/rony-food-yjxwxzpbvs","https://aklmsr.com/restaurants/6-october/samakmak-restaurant-6th-of-october-branch-ht9kav6pgg","https://aklmsr.com/restaurants/6-october/samiha-october-gg0ypowaru","https://aklmsr.com/restaurants/6-october/scalini-cairo","https://aklmsr.com/restaurants/6-october/semsema-gwzpxtfckc","https://aklmsr.com/restaurants/6-october/shawarma-street-qhryoqeugw","https://aklmsr.com/restaurants/6-october/shbaha-grcthr4sl0","https://aklmsr.com/restaurants/6-october/shrimpseg-gwf8inmtzo","https://aklmsr.com/restaurants/6-october/smile-crepe-abckklashg","https://aklmsr.com/restaurants/6-october/solo-cafe-uxzw1qpaw0","https://aklmsr.com/restaurants/6-october/tag-elsham-restaurant-ufyirizpwm","https://aklmsr.com/restaurants/6-october/the-crepe-company-u4l2kndl6w","https://aklmsr.com/restaurants/6-october/tosca-cafe-t8k44ycs5u","https://aklmsr.com/restaurants/6-october/united-state-of-kebda-wsaqqtggss","https://aklmsr.com/restaurants/6-october/v12-billiards-cafe-kqsvi1s02y","https://aklmsr.com/restaurants/6-october/varanda-6-october","https://aklmsr.com/restaurants/6-october/zodiak-october-wfrfikci9w","https://directory.ordegate.com/directory/page/30-north?lang=ar","https://directory.ordegate.com/directory/page/abu-ali?lang=ar","https://directory.ordegate.com/directory/page/al-issawi?lang=ar","https://directory.ordegate.com/directory/page/alarab-for-syrian-food?lang=ar","https://directory.ordegate.com/directory/page/ayam-zaman?lang=ar","https://directory.ordegate.com/directory/page/baba-abdo-italiano?lang=ar","https://directory.ordegate.com/directory/page/bazooka?lang=ar","https://directory.ordegate.com/directory/page/bird-s?lang=ar","https://directory.ordegate.com/directory/page/daily-sips-coffee?lang=ar","https://directory.ordegate.com/directory/page/elharamen-restaurant?lang=ar","https://directory.ordegate.com/directory/page/kapnos?lang=ar","https://directory.ordegate.com/directory/page/kebda-wa-mokh-el-sharkawy-bab-el-shariyah?lang=ar","https://directory.ordegate.com/directory/page/kingdom-pizza?lang=ar","https://directory.ordegate.com/directory/page/koshary-el-hosary?lang=ar","https://directory.ordegate.com/directory/page/mista?lang=ar","https://directory.ordegate.com/directory/page/mo-men?lang=ar","https://directory.ordegate.com/directory/page/moishi?lang=ar","https://directory.ordegate.com/directory/page/more-in?lang=ar","https://directory.ordegate.com/directory/page/neama?lang=ar","https://directory.ordegate.com/directory/page/new-teatro?lang=ar","https://directory.ordegate.com/directory/page/pizza-king?lang=ar","https://directory.ordegate.com/directory/page/pizza-pesto?lang=ar","https://directory.ordegate.com/directory/page/salsa-and-da-aapiz?lang=ar","https://directory.ordegate.com/directory/page/sobia-el-rahmani?lang=ar","https://directory.ordegate.com/directory/page/vasko?lang=ar","https://directory.ordegate.com/directory/page/waffle-and-more?lang=ar","https://waffari.com/restaurants/r/n13091955511","https://waffari.com/restaurants/r/n13352874315","https://waffari.com/restaurants/r/n14105441345","https://waffari.com/restaurants/r/n14122205217","https://waffari.com/restaurants/r/n1942020251","https://waffari.com/restaurants/r/n2550072318","https://waffari.com/restaurants/r/n3106902656","https://waffari.com/restaurants/r/n4496975194","https://waffari.com/restaurants/r/n599314399","https://waffari.com/restaurants/r/n6086111644","https://waffari.com/restaurants/r/n900133150","https://waffari.com/restaurants/r/n9556440834","https://waffari.com/restaurants/r/w1327564165","https://waffari.com/restaurants/r/w1327564167","https://www.egmenus.com/ar/restaurant/3al-hatab-restaurant","https://www.egmenus.com/ar/restaurant/bahia","https://www.egmenus.com/ar/restaurant/bascota","https://www.egmenus.com/ar/restaurant/chicken-balalm","https://www.egmenus.com/ar/restaurant/cinnamon-factory","https://www.egmenus.com/ar/restaurant/crepe-station","https://www.egmenus.com/ar/restaurant/domo","https://www.egmenus.com/ar/restaurant/fakhr-alsham","https://www.egmenus.com/ar/restaurant/foul-w-falfel-elshahed","https://www.egmenus.com/ar/restaurant/fruit-farghly","https://www.egmenus.com/ar/restaurant/hadramawot-w-el-semar","https://www.egmenus.com/ar/restaurant/kababgy-imbabah","https://www.egmenus.com/ar/restaurant/koshary-and-pizza-goha","https://www.egmenus.com/ar/restaurant/koshary-pizza-lahaleboo","https://www.egmenus.com/ar/restaurant/luxer","https://www.egmenus.com/ar/restaurant/mcdonald-s","https://www.egmenus.com/ar/restaurant/mr-waffle","https://www.egmenus.com/ar/restaurant/mshwyat-el-khaleg","https://www.egmenus.com/ar/restaurant/nutri-hub","https://www.egmenus.com/ar/restaurant/pizza-company","https://www.egmenus.com/ar/restaurant/rosto","https://www.egmenus.com/ar/restaurant/shark-fish","https://www.egmenus.com/ar/restaurant/shawerma-el-reem","https://www.egmenus.com/ar/restaurant/shbaaha","https://www.egmenus.com/ar/restaurant/star-juice","https://www.egmenus.com/ar/restaurant/tabali"]);
 const items = DATA.restaurants.map((r,i)=>({
   ...r, i,
   hay: norm([r.n,r.t,r.a,(SYN[r.t]||[]).join(' ')].join(' '))
@@ -320,7 +389,7 @@ function render(){
     grid.innerHTML='<div class="empty">مفيش نتايج بالبحث ده. جرّب كلمة تانية أو شيل الفلتر.</div>';
     return;
   }
-  grid.innerHTML = list.map(r=>{
+  grid.innerHTML = list.map((r,idx)=>{
     const op=isOpen(r);
     const badge = op===null ? '' : (op? '<span class="badge open">مفتوح دلوقتي</span>' : '<span class="badge closed">مقفول دلوقتي</span>');
     const phone = r.p ? `<a class="btn call" href="tel:${r.p.replace(/[^\d+]/g,'')}">اتصل</a>` : '';
@@ -329,27 +398,154 @@ function render(){
     const clock='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
     const pin='<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>';
     const rate = r.r ? `<span class="rate">${star} ${r.r}</span>` : '';
+    const chev='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const menuBtn = `<button class="btn mbtn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mn-${idx}">${chev} المنيو</button>`;
     const hours = r.h ? `<span>${clock} ${r.h}</span>` : '';
     const vis = r.im
       ? `<img src="${r.im}" alt="${esc(r.n)}" loading="lazy" decoding="async" width="480" height="300">`
       : `<div class="ph" style="--c1:${phc(r.t,0)};--c2:${phc(r.t,1)};position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2))"><b style="position:static;inset:auto;bottom:auto;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);font-size:26px;font-weight:800;color:#fff;line-height:1">${esc((r.n||'').trim().slice(0,2))}</b><span style="position:absolute;inset-inline-start:10px;bottom:8px;font-size:11px;font-weight:700;color:#fff;opacity:.9">${esc(r.t)}</span></div>`;
-    return `<article class="card">
+    return `<article class="card" data-u="${esc(r.u)}" data-src="${esc(r.s)}" data-i="${r.i}" id="c-${idx}">
       <a class="thumb" href="${r.u}" target="_blank" rel="noopener" aria-label="${esc(r.n)}">
         ${vis}
         <span class="typepill">${esc(r.t)}</span>${badge}
       </a>
       <div class="cbody">
-        <h3>${esc(r.n)}</h3>
+        <h3><button class="nametoggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mn-${idx}">${esc(r.n)}</button></h3>
         <div class="meta">
           <span>${pin} ${esc(r.a)}</span>
           ${rate}${hours}
+          ${MENU_HAVE.has(r.u)?'<span class="mflag">منيو بالأسعار</span>':''}
         </div>
-        <div class="actions">${phone}${link}</div>
+        <div class="actions">${phone}${menuBtn}${link}</div>
       </div>
+      <div class="drawer" id="mn-${idx}" role="region" aria-label="منيو ${esc(r.n)}"><div class="dinner"></div></div>
     </article>`;
   }).join('');
+  restoreOpen();
 }
 
+
+
+/* ---------- menu drawer logic ---------- */
+const MENUS_URL = 'menus.json';
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let MENUS = null, MENUS_STATE = 'idle';
+const openMenus = new Set();
+
+function arDate(iso){
+  if(!iso) return '';
+  const p = String(iso).split('-');
+  const y = +p[0], m = +p[1], d = +p[2];
+  if(!y || !m || !d) return '';
+  return d + ' ' + (AR_MONTHS[m-1] || '') + ' ' + y;
+}
+function fmtPrice(n){
+  const v = Number(n);
+  if(!isFinite(v)) return '';
+  const s = (Math.round(v*100)/100).toString();
+  return s + ' ج';
+}
+function arCount(n, one, two, many){
+  if(n === 1) return 'قسم واحد'.replace('قسم', one);
+  if(n === 2) return two;
+  if(n >= 3 && n <= 10) return n + ' ' + many;
+  return n + ' ' + one;
+}
+function loadMenus(){
+  if(MENUS_STATE === 'loading' || MENUS_STATE === 'done') return;
+  MENUS_STATE = 'loading';
+  fetch(MENUS_URL, {cache:'force-cache'}).then(r=>{
+    if(!r.ok) throw new Error('http '+r.status);
+    return r.json();
+  }).then(d=>{
+    MENUS = d; MENUS_STATE = 'done';
+    document.querySelectorAll('.card.mopen').forEach(fillDrawer);
+  }).catch(()=>{
+    MENUS_STATE = 'error';
+    document.querySelectorAll('.card.mopen .dinner').forEach(el=>{
+      el.innerHTML = '<div class="mnload">مش قادر أحمّل المنيو دلوقتي. جرّب تحديث الصفحة.</div>';
+    });
+  });
+}
+function itemHTML(it){
+  const desc = it.d ? '<i>'+esc(it.d)+'</i>' : '';
+  if(it.o && it.o.length){
+    const vs = it.o.map(o=>'<span>'+esc(o.v||'')+' <b>'+fmtPrice(o.p)+'</b></span>').join('');
+    return '<li><span class="in">'+esc(it.n)+desc+'</span><span class="ip v">'+vs+'</span></li>';
+  }
+  return '<li><span class="in">'+esc(it.n)+desc+'</span><span class="ip">'+fmtPrice(it.p)+'</span></li>';
+}
+function fillDrawer(card){
+  const box = card.querySelector('.dinner');
+  if(!box || !MENUS) return;
+  const m = MENUS[card.dataset.u];
+  const srcLink = (m && m.u) ? m.u : card.dataset.u;
+  if(!m){
+    box.innerHTML = '<div class="mnempty"><b>المنيو مش متاح</b>'
+      + '<p>مفيش منيو بأسعار متاحة للمطعم ده على '+esc(card.dataset.src||'صفحة المصدر')+' لحد دلوقتي. سيبناها فاضية بدل ما نخترع أقسام أو أسعار.</p>'
+      + '<a href="'+esc(srcLink)+'" target="_blank" rel="noopener">صفحة المصدر</a></div>';
+    return;
+  }
+  let nItems = 0;
+  const secs = m.sec.map(s=>{
+    nItems += s.i.length;
+    return '<section class="mnsec"><h4>'+esc(s.n)+'<span>'+s.i.length+'</span></h4><ul>'
+      + s.i.map(itemHTML).join('') + '</ul></section>';
+  }).join('');
+  const date = arDate(m.d);
+  const brand = m.b ? '<p class="mnbrand">ده منيو الماركة من EGMenus — الأسعار ممكن تختلف شوية من فرع لفرع.</p>' : '';
+  box.innerHTML = '<div class="mnwrap">'
+    + '<div class="mnhead"><div><b>'+arCount(m.sec.length,'قسم','قسمين','أقسام')+' · '+arCount(nItems,'صنف','صنفين','أصناف')+'</b>'
+    + '<span class="mnsrc">المصدر: '+esc(m.s)+(date?' · آخر تحديث للمنيو '+date:'')+'</span></div>'
+    + '<a class="mnlink" href="'+esc(srcLink)+'" target="_blank" rel="noopener">صفحة المنيو</a></div>'
+    + brand
+    + '<div class="mnsecs">' + secs + '</div>'
+    + '</div>';
+}
+function toggleMenu(card){
+  const on = !card.classList.contains('mopen');
+  card.classList.toggle('mopen', on);
+  card.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded', on?'true':'false'));
+  const box = card.querySelector('.dinner');
+  if(on){
+    openMenus.add(card.dataset.u);
+    if(MENUS){ fillDrawer(card); }
+    else {
+      if(box) box.innerHTML = '<div class="mnload">المنيو بيحمّل…</div>';
+      loadMenus();
+    }
+  } else {
+    openMenus.delete(card.dataset.u);
+  }
+}
+function restoreOpen(){
+  if(!openMenus.size) return;
+  openMenus.forEach(u=>{
+    const card = document.querySelector('.card[data-u="'+ (window.CSS && CSS.escape ? CSS.escape(u) : u.replace(/"/g,'\\"')) +'"]');
+    if(!card){ openMenus.delete(u); return; }
+    card.classList.add('mopen');
+    card.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','true'));
+    if(MENUS) fillDrawer(card);
+  });
+}
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-menu-toggle]');
+  if(!t) return;
+  const card = t.closest('.card');
+  if(!card) return;
+  e.preventDefault();
+  toggleMenu(card);
+});
+document.addEventListener('keydown', e=>{
+  if(e.key !== 'Escape') return;
+  document.querySelectorAll('.card.mopen').forEach(card=>{
+    const box = card.querySelector('.dinner');
+    if(box) box.innerHTML = '';
+    card.classList.remove('mopen');
+    openMenus.delete(card.dataset.u);
+    card.querySelectorAll('[data-menu-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  });
+});
 
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const PH_EM={'فراخ':'🍗','بحري':'🐟','بيتزا':'🍕','برجر':'🍔','مشويات':'🍖','كافيه':'☕','حلويات':'🍰','شامي':'🥙','مصري':'🍲','كشري':'🍚','فاست فود':'🌯','آسيوي':'🍜','إيطالي':'🍝','عالمي':'🍽️','مطعم':'🍽️'};
@@ -452,6 +648,16 @@ try{
 }catch(e){}
 
 render();
+
+// deep link: ?menu=<رقم المطعم> يفتح درج المنيو على طول
+try{
+  const sp=new URLSearchParams(location.search);
+  const mi=sp.get('menu');
+  if(mi!==null && mi!==''){
+    const card=document.querySelector('.card[data-i="'+(window.CSS&&CSS.escape?CSS.escape(mi):mi)+'"]');
+    if(card){ toggleMenu(card); card.scrollIntoView({block:'center'}); }
+  }
+}catch(e){}
 </script>
 </body>
 </html>
